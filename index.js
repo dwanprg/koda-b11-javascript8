@@ -1,12 +1,20 @@
 const link = "https://jsonplaceholder.typicode.com/users";
 
-function toLowerCase(str) {
+function toLowerCaseManual(str) {
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
   let result = "";
+
   for (let x = 0; x < str.length; x++) {
-    const code = str.charCodeAt(x);
-    if (code >= 65 && code <= 90) {
-      result += String.fromCharCode(code + 32);
-    } else {
+    let found = false;
+    for (let y = 0; y < upper.length; y++) {
+      if (str[x] === upper[y]) {
+        result += lower[y];
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
       result += str[x];
     }
   }
@@ -25,7 +33,7 @@ function getEmailsSync() {
       const withBuiltIn = users.map((user) => user.email.toLowerCase());
       const withoutBuiltIn = [];
       for (let x = 0; x < users.length; x++) {
-        withoutBuiltIn[x] = toLowerCase(users[x].email);
+        withoutBuiltIn[x] = toLowerCaseManual(users[x].email);
       }
       console.log("===== RESULT SYNC =====");
       console.log("1. With built-in method : ", withBuiltIn);
@@ -46,7 +54,7 @@ async function getEmailsAsync() {
     const withBuiltIn = users.map((user) => user.email.toLowerCase());
     const withoutBuiltIn = [];
     for (let x = 0; x < users.length; x++) {
-      withoutBuiltIn[x] = toLowerCase(users[x].email);
+      withoutBuiltIn[x] = toLowerCaseManual(users[x].email);
     }
     console.log("\n===== RESULT ASYNC =====");
     console.log("1. With built-in method : ", withBuiltIn);
